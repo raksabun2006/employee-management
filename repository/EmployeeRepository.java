@@ -82,11 +82,8 @@ public class EmployeeRepository {
             throw new RuntimeException(e);
         }
     }
-
 public List<Employee> findAll() {
-
     List<Employee> emps = new ArrayList<>();
-
     String sql = "select * from employees";
 
     try (Connection conn = DbConnection.getConnection();
@@ -102,7 +99,6 @@ public List<Employee> findAll() {
             singleRecord.setHireDate(
                     resultSet.getDate("hire_date").toLocalDate()
             );
-
             emps.add(singleRecord);
         }
 
@@ -111,7 +107,6 @@ public List<Employee> findAll() {
     } catch (SQLException e) {
         System.out.println("Error find all.");
     }
-
     return null;
 
 }

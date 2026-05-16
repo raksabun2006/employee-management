@@ -5,7 +5,6 @@ import exception.EmployeeException;
 import org.nocrala.tools.texttablefmt.BorderStyle;
 import org.nocrala.tools.texttablefmt.Table;
 import org.w3c.dom.ls.LSOutput;
-
 import java.time.LocalDate;
 import java.util.List;
 import java.util.Scanner;
@@ -28,8 +27,22 @@ public class EmployeeView {
         System.out.print("[+] Input Last Name: ");
         String lastName = scanner.nextLine();
 
-        System.out.print("[+] Input Salary: ");
-        Double salary = Double.parseDouble(scanner.nextLine());
+        Double salary = null;
+
+        while (salary == null) {
+            try {
+                System.out.print("[+] Input Salary: ");
+                salary = Double.parseDouble(scanner.nextLine());
+                // optional: check negative salary
+                if (salary < 0) {
+                    System.out.println("[-] Salary cannot be negative!");
+                    salary = null;
+                }
+
+            } catch (NumberFormatException e) {
+                System.out.println("[-] Invalid input! Please enter a valid number.");
+            }
+        }
 
         System.out.print("[+] Input Hire Date(yyyy-MM-dd): ");
         String hireDate = scanner.nextLine();
@@ -50,7 +63,6 @@ public class EmployeeView {
         for (String column : columns) {
             table.addCell(column);
         }
-
         responses.forEach(
                 user -> {
                     table.addCell(user.id().toString());
